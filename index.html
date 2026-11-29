@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1211">
+  <meta name="description" content="OS Lab practical code library — organized programs, quick search and one-click copy for lab exam revision.">
+  <title>OS Lab — Practical Code Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="OS Lab home">
+        <span class="brand-mark">OS</span>
+        <span class="brand-copy"><b>OS LAB</b><small>PRACTICAL LIBRARY</small></span>
+      </a>
+      <div class="side-label">YOUR PRACTICALS</div>
+      <div class="side-note"><span class="live-dot"></span> Exam revision mode</div>
+      <nav id="side-nav" class="side-nav" aria-label="Practical navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="offline-card"><span class="offline-icon">↗</span><div><b>Ready for revision</b><small>All codes in one place</small></div></div>
+        <div class="sidebar-foot">OS LAB · LAB EDITION</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">☰</button>
+        <div class="crumb"><span>LIBRARY</span><i>/</i><b id="crumb-current">OVERVIEW</b></div>
+        <div class="top-right"><span class="status-pill"><span></span> OFFLINE-READY</span></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-kicker"><span class="kicker-line"></span> OPERATING SYSTEMS · PRACTICALS</div>
+        <div class="hero-layout">
+          <div>
+            <h1>Your code.<br><em>One click away.</em></h1>
+            <p class="hero-desc">A clean, organized library of your Operating Systems lab programs. Find a practical, review the code, and copy it instantly.</p>
+            <a class="primary-link" href="#collection">Browse practicals <span>↘</span></a>
+          </div>
+          <div class="hero-stamp">
+            <div class="stamp-top">OS / LAB</div>
+            <div class="stamp-number">11</div>
+            <div class="stamp-bottom">PRACTICALS<br>IN THIS LIBRARY</div>
+          </div>
+        </div>
+        <div class="hero-tags"><span>C++</span><span>BASH</span><span>PROCESS</span><span>MEMORY</span><span>SYNC</span></div>
+      </section>
+
+      <section class="collection" id="collection">
+        <div class="section-head">
+          <div><div class="eyebrow">— THE COLLECTION</div><h2>Practical index</h2><p>Select a practical to view its code and copy it for revision.</p></div>
+          <div class="count-box"><b id="program-count">11</b><span>PROGRAMS</span></div>
+        </div>
+        <div class="toolbar">
+          <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search practicals, topics or code..." autocomplete="off"><kbd>/</kbd></label>
+          <div class="filter-wrap">
+            <button class="filter-btn active" data-filter="ALL">All</button>
+            <button class="filter-btn" data-filter="C++">C++</button>
+            <button class="filter-btn" data-filter="Shell Script">Shell</button>
+          </div>
+        </div>
+        <div class="content-grid">
+          <div class="program-list" id="program-list" aria-label="Practical list"></div>
+          <section class="code-panel" id="code-panel" aria-live="polite">
+            <div class="empty-state"><div class="empty-glyph">{ }</div><h3>Select a practical</h3><p>Choose any item from the index to open its code here.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <footer><span><b>OS LAB</b> · OPERATING SYSTEMS</span><span>Made for quick practical revision <i>✳</i></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status">Code copied to clipboard ✓</div>
+  <script src="programs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
