@@ -65,13 +65,8 @@ window.OS_PROGRAMS = [
     "title": "Semaphore Synchronization",
     "language": "C++",
     "file": "Semaphore.txt",
-<<<<<<< HEAD
     "description": "Uses POSIX semaphores and pthreads to control access to a shared resource between two threads.",
     "source": "\n#include <iostream>\n#include <pthread.h>\n#include <semaphore.h>\nusing namespace std;\n\nsem_t semaphore;\n\nvoid* task(void* arg)\n{\n    sem_wait(&semaphore);  // Lock\n\n    cout << \"Thread is using the resource\" << endl;\n\n    sem_post(&semaphore);  // Unlock\n\n    return NULL;\n}\n\nint main()\n{\n    pthread_t t1, t2;\n\n    sem_init(&semaphore, 0, 1);  // Initial value = 1\n\n    pthread_create(&t1, NULL, task, NULL);\n    pthread_create(&t2, NULL, task, NULL);\n\n    pthread_join(t1, NULL);\n    pthread_join(t2, NULL);\n\n    sem_destroy(&semaphore);\n\n    return 0;\n}",
-=======
-    "description": "Uses a binary semaphore to control access to a shared resource.",
-    "source": "#include <iostream>\n#include <thread>\n#include <semaphore>\nusing namespace std;\n\nbinary_semaphore s(1);\n\nvoid task()\n{\n    s.acquire();\n\n    cout << \"Thread is using the resource\" << endl;\n\n    s.release();\n}\n\nint main()\n{\n    thread t1(task);\n    thread t2(task);\n\n    t1.join();\n    t2.join();\n\n    return 0;\n}",
->>>>>>> 41e9ee8cc2f5963f4eeb89d307a4ee4cf52f39d5
     "order": 7
   },
   {
